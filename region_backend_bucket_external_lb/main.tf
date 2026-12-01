@@ -4,9 +4,6 @@ resource "google_compute_region_backend_bucket" "external_backend" {
   bucket_name           = google_storage_bucket.external_backend.name
   load_balancing_scheme = "EXTERNAL_MANAGED"
   description           = "Regional external backend bucket for static content"
-  
-  # REMOVED: compression_mode (Not supported)
-  # REMOVED: custom_response_headers (Not supported)
 }
 
 resource "google_storage_bucket" "external_backend" {
