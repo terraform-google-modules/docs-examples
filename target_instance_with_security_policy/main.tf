@@ -1,12 +1,10 @@
 resource "google_compute_network" "default" {
-  provider                = google-beta
   name                    = "custom-default-network-${local.name_suffix}"
   auto_create_subnetworks = false
   routing_mode            = "REGIONAL"
 }
       
 resource "google_compute_subnetwork" "default" {
-  provider                   = google-beta
   name                       = "custom-default-subnet-${local.name_suffix}"
   ip_cidr_range              = "10.1.2.0/24"
   network                    = google_compute_network.default.id
@@ -17,13 +15,11 @@ resource "google_compute_subnetwork" "default" {
 }
 
 data "google_compute_image" "vmimage" {
-  provider = google-beta
-  family   = "debian-11"
+  family   = "debian-13"
   project  = "debian-cloud"
 }
 
 resource "google_compute_instance" "target-vm" {
-  provider     = google-beta
   name         = "target-vm-${local.name_suffix}"
   machine_type = "e2-medium"
   zone         = "southamerica-west1-a"
@@ -43,7 +39,6 @@ resource "google_compute_instance" "target-vm" {
 }
 
 resource "google_compute_region_security_policy" "policyddosprotection" {
-  provider    = google-beta
   region      = "southamerica-west1"
   name        = "tf-test-policyddos%{random_suffix}"
   description = "ddos protection security policy to set target instance"
@@ -54,14 +49,12 @@ resource "google_compute_region_security_policy" "policyddosprotection" {
 }
 
 resource "google_compute_network_edge_security_service" "edge_sec_service" {
-  provider        = google-beta
   region          = "southamerica-west1"
   name            = "tf-test-edgesec%{random_suffix}"
   security_policy = google_compute_region_security_policy.policyddosprotection.self_link
 }
 
 resource "google_compute_region_security_policy" "regionsecuritypolicy" {
-  provider    = google-beta
   name        = "region-secpolicy-${local.name_suffix}"
   region      = "southamerica-west1"
   description = "basic security policy for target instance"
@@ -70,7 +63,6 @@ resource "google_compute_region_security_policy" "regionsecuritypolicy" {
 }
 
 resource "google_compute_target_instance" "default" {
-  provider        = google-beta
   name            = "target-instance-${local.name_suffix}"
   zone            = "southamerica-west1-a"
   instance        = google_compute_instance.target-vm.id
