@@ -1,10 +1,8 @@
 resource "google_api_gateway_api" "api_gw" {
-  provider = google-beta
   api_id = "my-api-${local.name_suffix}"
 }
 
 resource "google_api_gateway_api_config" "api_gw" {
-  provider = google-beta
   api = google_api_gateway_api.api_gw.api_id
   api_config_id = "my-config-${local.name_suffix}"
 
@@ -20,7 +18,6 @@ resource "google_api_gateway_api_config" "api_gw" {
 }
 
 resource "google_api_gateway_gateway" "api_gw" {
-  provider = google-beta
   api_config = google_api_gateway_api_config.api_gw.id
   gateway_id = "my-gateway-${local.name_suffix}"
 }
