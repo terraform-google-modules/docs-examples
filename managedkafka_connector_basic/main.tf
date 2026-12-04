@@ -1,14 +1,6 @@
 data "google_project" "project" {
 }
 
-resource "google_compute_subnetwork" "mkc_secondary_subnet" {
-  project       = data.google_project.project.project_id
-  name          = "my-secondary-subnetwork-00-${local.name_suffix}"
-  ip_cidr_range = "10.5.0.0/16"
-  region        = "us-central1"
-  network       = "default"
-}
-
 resource "google_pubsub_topic" "cps_topic" {
   project = data.google_project.project.project_id
   name    = "my-cps-topic-${local.name_suffix}"
@@ -51,9 +43,6 @@ resource "google_managed_kafka_connect_cluster" "mkc_cluster" {
     access_config {
       network_configs {
         primary_subnet = "projects/${data.google_project.project.number}/regions/us-central1/subnetworks/default"
-        additional_subnets = [
-          google_compute_subnetwork.mkc_secondary_subnet.id
-        ]
         dns_domain_names = [
           "${google_managed_kafka_cluster.gmk_cluster.cluster_id}.us-central1.managedkafka.${data.google_project.project.project_id}.cloud.goog"
         ]
@@ -80,7 +69,7 @@ resource "google_managed_kafka_connector" "example" {
     "key.converter"   = "org.apache.kafka.connect.storage.StringConverter"
   }
   task_restart_policy {
-    minimum_backoff = "60s"
-    maximum_backoff = "1800s"
+    minimum_backoff     = "60s"
+    maximum_backoff     = "1800s"
   }
 }
