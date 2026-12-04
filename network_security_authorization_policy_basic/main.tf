@@ -1,5 +1,4 @@
 resource "google_network_security_authorization_policy" "default" {
-  provider               = google-beta
   name                   = "my-authorization-policy-${local.name_suffix}"
   labels                 = {
     foo = "bar"
